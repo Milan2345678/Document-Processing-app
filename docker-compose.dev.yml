@@ -1,0 +1,22 @@
+version: "3.9"
+
+# Development-specific overrides
+services:
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DEBUG: "True"
+      LOG_LEVEL: "DEBUG"
+
+  frontend:
+    ports:
+      - "3000:3000"
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000
+      VITE_WS_URL: ws://localhost:8000
+
+  celery_worker:
+    environment:
+      DEBUG: "True"
+      LOG_LEVEL: "DEBUG"

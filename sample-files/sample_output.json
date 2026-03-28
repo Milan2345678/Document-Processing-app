@@ -1,0 +1,43 @@
+{
+  "job_id": "job_abc123def456",
+  "filename": "sample.txt",
+  "status": "completed",
+  "finalized": true,
+  "extracted_data": {
+    "title": "This is a sample text document for testing",
+    "category": "document",
+    "summary": "This is a sample text document for testing the document processing system. It contains multiple paragraphs with various content that can be parsed and analyzed.",
+    "keywords": [
+      "Document",
+      "Processing",
+      "Asynchronous",
+      "Workflow",
+      "Tracking",
+      "Extraction",
+      "Export"
+    ],
+    "word_count": 156,
+    "page_count": 8,
+    "extracted_date": "2024-03-25T10:30:45.123456"
+  },
+  "reviewed_data": {
+    "title": "Document Processing System - Sample Test File",
+    "category": "document",
+    "summary": "This is a sample text document for testing the document processing system. It contains multiple paragraphs with various content that can be parsed and analyzed.",
+    "keywords": [
+      "Document",
+      "Processing",
+      "Asynchronous",
+      "Workflow",
+      "RealTime",
+      "Extraction",
+      "Export",
+      "Testing"
+    ],
+    "word_count": 156,
+    "page_count": 8,
+    "reviewed_by": "user@example.com",
+    "notes": "Content is accurate and complete"
+  },
+  "processed_at": "2024-03-25T10:30:45.123456"
+}

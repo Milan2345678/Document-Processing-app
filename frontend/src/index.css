@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+    "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f9fafb;
+}
+
+.container {
+  @apply max-w-7xl mx-auto px-4 py-8;
+}
+
+.card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200;
+}
+
+.button {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors;
+}
+
+.button-primary {
+  @apply button bg-blue-600 text-white hover:bg-blue-700;
+}
+
+.button-secondary {
+  @apply button bg-gray-200 text-gray-800 hover:bg-gray-300;
+}
+
+.button-danger {
+  @apply button bg-red-600 text-white hover:bg-red-700;
+}
+
+.button-success {
+  @apply button bg-green-600 text-white hover:bg-green-700;
+}
+
+.button-small {
+  @apply px-2 py-1 text-sm;
+}
+
+.input {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500;
+}
+
+.badge {
+  @apply inline-block px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.badge-success {
+  @apply badge bg-green-100 text-green-800;
+}
+
+.badge-processing {
+  @apply badge bg-blue-100 text-blue-800;
+}
+
+.badge-failed {
+  @apply badge bg-red-100 text-red-800;
+}
+
+.badge-queued {
+  @apply badge bg-gray-100 text-gray-800;
+}
+
+.progress-bar {
+  @apply h-3 bg-gray-200 rounded-full overflow-hidden;
+}
+
+.progress-fill {
+  @apply h-full bg-blue-600 rounded-full transition-all duration-300;
+}
