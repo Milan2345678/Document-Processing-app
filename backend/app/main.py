@@ -3,9 +3,11 @@ import logging
 import os
 import uuid
 from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Query, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from datetime import datetime
 import aioredis
@@ -494,6 +496,12 @@ def api_dict_parse(document):
         "reviewed_data": document.reviewed_data or {},
         "processed_at": document.completed_at.isoformat() if document.completed_at else None,
     }
+
+
+# Serve the compiled React frontend if it is available
+static_dir = Path(__file__).resolve().parent / "static"
+if static_dir.exists():
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="static")
 
 
 # Startup event to initialize Redis Pub/Sub listener

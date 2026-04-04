@@ -1,0 +1,20 @@
+# Ignore Python and Node modules plus local config
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+.env.*
+node_modules/
+frontend/node_modules/
+backend/.venv/
+backend/venv/
+*.log
+.git
+.gitignore
+.DS_Store
+uploads/
+__pycache__/

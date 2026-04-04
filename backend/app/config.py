@@ -40,8 +40,10 @@ class Settings(BaseSettings):
     @classmethod
     def parse_cors_origins(cls, v, info):
         """Parse CORS origins from string if not directly provided."""
-        if v:
+        if v and isinstance(v, list):
             return v
+        if v and isinstance(v, str):
+            return [origin.strip() for origin in v.split(",") if origin.strip()]
         cors_str = info.data.get('cors_origins_str', '')
         return [origin.strip() for origin in cors_str.split(",") if origin.strip()]
     

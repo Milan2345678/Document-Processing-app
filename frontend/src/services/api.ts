@@ -8,7 +8,7 @@ import {
   Statistics,
 } from "../types";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "";
 
 class ApiClient {
   private client: AxiosInstance;
@@ -156,7 +156,9 @@ class ApiClient {
     onMessage: (data: any) => void,
     onError: (error: Event) => void,
   ): WebSocket {
-    const wsUrl = `${API_URL.replace("http", "ws")}/ws/progress/${jobId}`;
+    const wsUrl = API_URL
+      ? `${API_URL.replace(/^http/, "ws")}/ws/progress/${jobId}`
+      : `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.host}/ws/progress/${jobId}`;
     const ws = new WebSocket(wsUrl);
 
     ws.onmessage = (event) => {

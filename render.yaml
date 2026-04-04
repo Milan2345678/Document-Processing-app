@@ -1,0 +1,15 @@
+services:
+  - type: web_service
+    name: document-processing-app-web
+    env: docker
+    branch: main
+    dockerfilePath: Dockerfile
+    startCommand: sh ./start-web.sh
+    healthCheckPath: /health
+
+  - type: worker
+    name: document-processing-app-worker
+    env: docker
+    branch: main
+    dockerfilePath: Dockerfile
+    startCommand: sh ./start-worker.sh

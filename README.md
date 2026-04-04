@@ -66,6 +66,22 @@ docker-compose up -d
 # API Docs: http://localhost:8000/docs
 ```
 
+### Option 1a: Single-container Docker deployment
+
+If you want to deploy this repository as a single Docker service (for Render or another Docker host), a root-level `Dockerfile` is available.
+
+```bash
+docker build -t document-processing-app .
+docker run -p 8000:8000 \
+  -e DATABASE_URL=postgresql://user:password@host:5432/doc_processor \
+  -e REDIS_URL=redis://host:6379/0 \
+  -e CELERY_BROKER_URL=redis://host:6379/1 \
+  -e CELERY_RESULT_BACKEND=redis://host:6379/1 \
+  document-processing-app
+```
+
+The backend will serve the compiled frontend automatically from the single container.
+
 ### Option 2: Local Development
 
 #### Backend Setup
