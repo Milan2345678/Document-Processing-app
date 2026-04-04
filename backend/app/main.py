@@ -144,7 +144,21 @@ async def listen_redis_pubsub():
 @app.get("/health")
 async def health_check():
     """Health check endpoint."""
-    return {"status": "healthy", "timestamp": datetime.utcnow().isoformat()}
+    try:
+        # Check Redis connection
+        redis_status = redis_client.get_job_status("health_check")
+        return {
+            "status": "healthy",
+            "timestamp": datetime.utcnow().isoformat(),
+            "redis": "connected"
+        }
+    except Exception as e:
+        logger.warning(f"Health check - Redis unavailable: {str(e)}")
+        return {
+            "status": "healthy",
+            "timestamp": datetime.utcnow().isoformat(),
+            "redis": "unavailable"
+        }
 
 
 @app.get("/statistics")
